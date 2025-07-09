@@ -17,7 +17,7 @@ def __init__(self, primary_type: type) -> None
 Initializer for the class.
 
 <u>Parameters</u>:
-- primary_type: The type of the main keys for keys() and values().
+- _primary_type_: The type of the main keys for keys() and values().
 
 
 ```python
@@ -26,7 +26,7 @@ def __getitem__(self, item: Any) -> Any
 Returns a value from the internal dictionary accessed with '[]' (either of the main or the secondary type).
 
 <u>Parameters:</u>
-- item: The key whose associated value is to be returned.
+- _item_: The key whose associated value is to be returned.
 
 <u>Returns:</u> The (primary/secondary type) value associated with the key.
 
@@ -37,8 +37,8 @@ def __setitem__(self, key: Any, value: Any) -> None
 Sets/updates a key-value pair in a bijective way.
 
 <u>Parameters:</u>
-- key: Usually the object of primary type.
-- value: Usually the object of secondary type.
+- _key_: Usually the object of primary type.
+- _value_: Usually the object of secondary type.
 
 
 ```python
@@ -47,7 +47,7 @@ def __delitem__(self, item: Any) -> None
 Deletes a key-value pair in a bijective way.
 
 <u>Parameters:</u>
-- item: Usually the object of primary type.
+- _item_: Usually the object of primary type.
 
 
 ```python
@@ -68,7 +68,7 @@ keys(self, primary_only: bool = True) -> list | tuple[list, list]
 Returns the keys of the internal dictionary.
 
 <u>Parameters:</u>
-- primary_only: A flag to only return the keys of the primary type (default behaviour).
+- _primary_only_: A flag to only return the keys of the primary type (default behaviour).
 
 <u>Returns:</u> Either a list of keys of the primary type or additionally a list of keys of the secondary type.
 
@@ -79,7 +79,7 @@ def values(self, secondary_only: bool = True) -> list | tuple[list, list]
 Returns the values of the internal dictionary.
 
 <u>Parameters:</u>
-- secondary_only: A flag to only return the keys of the secondary type (default behaviour).
+- _secondary_only_: A flag to only return the keys of the secondary type (default behaviour).
 
 <u>Returns:</u> Either a list of values of the secondary type or additionally (as the first item of the return tuple) a list of values of the primary type.
 
@@ -94,8 +94,8 @@ def __set_name__(self, owner: type, name: str) -> None
 Sets the name of the storage attribute.
 
 <u>Parameters:</u>
-- owner: The managed class.
-- name: The managed attribute's name.
+- _owner_: The managed class.
+- _name_: The managed attribute's name.
 
 
 ```python
@@ -104,8 +104,8 @@ def __get__(self, instance: Any, instance_type: type = None) -> Any
 Returns the value of the protected storage attribute.
 
 <u>Parameters:</u>
-- instance: An instance of the managed class (managed instance).
-- instance_type: Reference to the managed class, unused here.
+- _instance_: An instance of the managed class (managed instance).
+- _instance_type_: Reference to the managed class, unused here.
 
 <u>Returns:</u> Either the descriptor object itself or the value in the storage attribute.
 
@@ -116,8 +116,8 @@ def __set__(self, instance: Any, value: Any) -> Never
 Sets the value of the protected storage attribute (would, but read-only).
 
 <u>Parameters:</u>
-- instance: An instance of the managed class (managed instance).
-- value: The value to set for the storage attribute.
+- _instance_: An instance of the managed class (managed instance).
+- _value_: The value to set for the storage attribute.
 
 <u>Raises:</u> AttributeError: Notifies the user about the attribute being read-only.
 
@@ -132,7 +132,7 @@ def __init__(self, obj: _T) -> None
 Initializer for the class.
 
 <u>Parameters:</u>
-- obj: An object whose signals should be blocked temporarily.
+- _obj_: An object whose signals should be blocked temporarily.
 
 
 ```python
@@ -175,9 +175,9 @@ def qt_connect(signal: Callable, slot: Callable, unique: bool = False) -> None
 Connects a Qt signal to a slot method. It uses the new-style connection creation, while having a simple signature and removing the need to sprinkle 'type: ignore' around connections.
 
 <u>Parameters:</u>
-- signal: The signal of a Qt-object.
-- slot: A method of a class serving as a slot for the signal.
-- unique: Whether the connection should be set to unique. The default is False.
+- _signal_: The signal of a Qt-object.
+- _slot_: A method of a class serving as a slot for the signal.
+- _unique_: Whether the connection should be set to unique. The default is False.
 
 
 ## function `resource_path()`
@@ -188,7 +188,7 @@ def resource_path(relative_path: str) -> str
 Get absolute path to resource (for apps built with PyInstaller).
 
 <u>Parameters:</u>
-- relative_path: A string representing a relative path to the requested resource.
+- _relative_path_: A string representing a relative path to the requested resource.
 
 <u>Returns:</u> The absolute path to the requested resource (as a simple string).
 
@@ -201,8 +201,8 @@ def _stub_repr_function_like(f: cached_property | FunctionType | MethodType, cla
 Creates a stub representation for a function-like object.
 
 <u>Parameters:</u>
-- f: The function-like object whose stub representation is to be made.
-- class_bound: A flag to add 'self' to the representation.
+- _f_: The function-like object whose stub representation is to be made.
+- _class_bound_: A flag to add 'self' to the representation.
 
 <u>Returns:</u> The stub representation of the input function-like object.
 
@@ -215,10 +215,10 @@ stub_repr(obj: object, signals: list[str] | None = None, extra_cvs: str | None =
 Creates a specifically formatted stub representation of an object. Static methods must be changed to class methods for them to be compatible with the function (which cannot yet handle static methods). Dunder methods are usually not included (apart from `__init__` or when requested a special `__getattr__`.)
 
 <u>Parameters:</u>
-- obj: The object whose stub representation is to be made.
-- signals: A list of strings representing the (Qt) signals of the object, as `[sigName(carriedType1, ...)]`. The default is None.
-- extra_cvs: A string of extra class variables that are not defined as CVs in the source code. The default is None.
-- add_getattr: A flag for adding a special `__getattr__` method to the repr. For public Qt-based classes, it needs so that the static type checker does not warn about variables declared outside `__init__`. The default is False.
+- _obj_: The object whose stub representation is to be made.
+- _signals_: A list of strings representing the (Qt) signals of the object, as `[sigName(carriedType1, ...)]`. The default is None.
+- _extra_cvs_: A string of extra class variables that are not defined as CVs in the source code. The default is None.
+- _add_getattr_: A flag for adding a special `__getattr__` method to the repr. For public Qt-based classes, it needs so that the static type checker does not warn about variables declared outside `__init__`. The default is False.
 
 
 These stub creator functions are for internal use mainly but you can see examples for their usage at the bottom of modules in the `_init_module()` functions.

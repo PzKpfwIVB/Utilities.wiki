@@ -4,21 +4,21 @@
 
 File dialogs customized by a JSON file.
 
-## object `PathTypes`
+## object `CFDType`
 
-Singleton object of the type `_PathTypes`, containing the types defined in the source JSON file.
+Singleton object of the type `_CFDType`, containing the types of custom file dialogs (CFD) defined in the source JSON file.
 
 <br>
 
 ## function `get_path_types()`
 
 ```python
-def get_path_types(fetch_data: bool = False) -> list[str | PathData]
+def get_path_types(fetch_data: bool = False) -> list[str | CFDData]
 ```
-Returns the available path types.
+Returns the available custom file dialog (CFD) types.
 
 <u>Parameters:</u>
-- _fetch_data_: A flag requesting the PathData objects themselves. The default is False.
+- _fetch_data_: A flag requesting the CFDData objects themselves. The default is False.
 
 <br>
 
@@ -34,9 +34,9 @@ Takes an external JSON dialog data file and merges its contents to the package's
 
 <br>
 
-## dataclass `PathData`
+## dataclass `CFDData`
 
-Data describing a configuration for a given path.
+Data describing a configuration for a given custom file dialog (CFD).
 
 <u>Parameters:</u>
 - _path_id_: Unique text identifier of the path.
@@ -83,14 +83,14 @@ Returns an instance built from a dictionary.
 ## function `_import_json()`
 
 ```python
-def _import_json(full_id_key: bool = False) -> dict[str, PathData] | None
+def _import_json(full_id_key: bool = False) -> dict[str, CFDData] | None
 ```
 Imports data from the handled JSON file.
 
 <u>Parameters:</u>
 - _full_id_key_: A flag marking whether to keep the full ID as key or to format it (default) beforehand.
 
-<u>Returns:</u> A dictionary with keys of path IDs and values of PathData objects, imported from the handled JSON file (or None if there is no such file).
+<u>Returns:</u> A dictionary with keys of path IDs and values of CFDData objects, imported from the handled JSON file (or None if there is no such file).
 
 <br>
 
@@ -168,7 +168,11 @@ Adds the set data to the stored dictionary and exports it, updating the GUI.
 
 <br>
 
-## class `_PathTypes(metaclass=Singleton)`
+## class `_CFDType(metaclass=Singleton)`
+
+A class for Enum-like access to custom file dialog (CFD) types.
+
+<br>
 
 ```python
 def __init__(self) -> None
@@ -180,7 +184,7 @@ Initializer for the class.
 ```python
 def __getattr__(self, name: str) -> PathData | None
 ```
-Returns PathData identified by the passed string if there are path types loaded.
+Returns a CFDData object identified by the passed string if there are CFD types loaded.
 
 <u>Parameters:</u>
 - _name_: The unique identifier of a path.
@@ -190,13 +194,13 @@ Returns PathData identified by the passed string if there are path types loaded.
 ## function `custom_dialog()`
 
 ```python
-def custom_dialog(parent: QWidget, path_data: PathData, custom_title: str = None) -> tuple[bool, str | None]
+def custom_dialog(parent: QWidget, cfd_data: CFDData, custom_title: str = None) -> tuple[bool, str | None]
 ```
 Opens a file dialog of the requested type.
 
 <u>Parameters:</u>
 - _parent_: The widget from which the dialog is requested.
-- _path_data_: An object defining the appearance and path of the dialog.
+- _cfd_data_: An object defining the appearance and path of the dialog.
 - _custom_title_: A custom title for the dialog. The default is None, which means that the one defined in the 'path_data' is used.
 
 <u>Returns:</u> A tuple containing the success flag and the selected path or None if the selection is unsuccessful.

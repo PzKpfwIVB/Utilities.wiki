@@ -10,7 +10,7 @@ Singleton object of the type `_CFDType`, containing the types of custom file dia
 
 <br>
 
-## function `get_path_types()`
+## function `get_cfd_types()`
 
 ```python
 def get_path_types(fetch_data: bool = False) -> list[str | CFDData]

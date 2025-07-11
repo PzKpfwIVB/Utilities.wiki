@@ -229,7 +229,7 @@ Creates a stub representation for a function-like object.
 ## function `stub_repr()`
 
 ```python
-stub_repr(obj: object, signals: list[str] | None = None, extra_cvs: str | None = None, add_getattr: bool = False) -> str
+def stub_repr(obj: object, signals: list[str] | None = None, extra_cvs: str | None = None, add_getattr: bool = False) -> str
 ```
 Creates a specifically formatted stub representation of an object. Static methods must be changed to class methods for them to be compatible with the function (which cannot yet handle static methods). Dunder methods are usually not included (apart from `__init__` or when requested a special `__getattr__`.)
 

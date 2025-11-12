@@ -1,31 +1,10 @@
 # progress_dialog
 
-***version: v1.0.2***
+***version: v1.0.3***
 
 A cancellable, optionally nested progress dialog, reporting on a compatible process ran by a QObject-subclass on a separate thread.
 
-## function `icon_file_path()`
-
-```python
-def icon_file_path() -> str
-```
-Returns the path for the icon file to be used in the dialogs.
-
-<br>
-
-## function `set_icon_file_path()`
-
-```python
-def set_icon_file_path(new_path: str = '') -> None
-```
-Sets the path for the icon file to be used in the dialogs.
-
-<u>Parameters:</u>
-- _new_path_: The new path to set for the windows. The default is an empty string, leading to the default icon.
-
-<br>
-
-## class `_Threaded(QObject)`
+## class `_Threaded(QObject)` [[src](https://github.com/PzKpfwIVB/Utilities/blob/b41f7d710e8aae38022e1f5a0c1d9bfd3166ca0c/src/utils_qt_mk/progress_dialog.py#L23)]
 
 An example, progress dialog compatible class. Worker objects of simple (not nested) PDs do not need sub-signals.
 
@@ -42,6 +21,7 @@ An example, progress dialog compatible class. Worker objects of simple (not nest
 
 <br>
 
+[[src](https://github.com/PzKpfwIVB/Utilities/blob/b41f7d710e8aae38022e1f5a0c1d9bfd3166ca0c/src/utils_qt_mk/progress_dialog.py#L50)]
 ```python
 def __init__(self, nested=False) -> None
 ```
@@ -52,6 +32,7 @@ Initializer for the class.
 
 <br>
 
+[[src](https://github.com/PzKpfwIVB/Utilities/blob/b41f7d710e8aae38022e1f5a0c1d9bfd3166ca0c/src/utils_qt_mk/progress_dialog.py#L66)]
 ```python
 @property
 def nested(self) -> bool
@@ -60,6 +41,7 @@ Returns whether the associated progress dialog is nested.
 
 <br>
 
+[[src](https://github.com/PzKpfwIVB/Utilities/blob/b41f7d710e8aae38022e1f5a0c1d9bfd3166ca0c/src/utils_qt_mk/progress_dialog.py#L72)]
 ```python
 @Slot()
 def _process(self) -> None
@@ -68,6 +50,7 @@ The slot connected to the start signal. Emits `sig_finished` when the process fi
 
 <br>
 
+[[src](https://github.com/PzKpfwIVB/Utilities/blob/b41f7d710e8aae38022e1f5a0c1d9bfd3166ca0c/src/utils_qt_mk/progress_dialog.py#L104)]
 ```python
 @Slot()
 def _cancel_process(self) -> None
@@ -76,12 +59,13 @@ The slot connected to the cancel signal. Needs the button press event to be proc
 
 <br>
 
-## class `_ProgressMixin`
+## class `_ProgressMixin` [[src](https://github.com/PzKpfwIVB/Utilities/blob/b41f7d710e8aae38022e1f5a0c1d9bfd3166ca0c/src/utils_qt_mk/progress_dialog.py#L113)]
 
 A window reporting on the progress of a process running on a separate thread.
 
 <br>
 
+[[src](https://github.com/PzKpfwIVB/Utilities/blob/b41f7d710e8aae38022e1f5a0c1d9bfd3166ca0c/src/utils_qt_mk/progress_dialog.py#L119)]
 ```python
 def __init__(self, worker, title, widget_theme=None) -> None
 ```
@@ -94,6 +78,7 @@ Initializer for the class.
 
 <br>
 
+[[src](https://github.com/PzKpfwIVB/Utilities/blob/b41f7d710e8aae38022e1f5a0c1d9bfd3166ca0c/src/utils_qt_mk/progress_dialog.py#L145)]
 ```python
 def _setup_ui(self) -> None
 ```
@@ -101,6 +86,7 @@ Sets up the user interface: GUI objects and layouts.
 
 <br>
 
+[[src](https://github.com/PzKpfwIVB/Utilities/blob/b41f7d710e8aae38022e1f5a0c1d9bfd3166ca0c/src/utils_qt_mk/progress_dialog.py#L174)]
 ```python
 def _setup_connections(self) -> None
 ```
@@ -108,6 +94,7 @@ Sets up the connections of the GUI objects.
 
 <br>
 
+[[src](https://github.com/PzKpfwIVB/Utilities/blob/b41f7d710e8aae38022e1f5a0c1d9bfd3166ca0c/src/utils_qt_mk/progress_dialog.py#L189)]
 ```python
 @property
 def theme(self) -> ThemeParameters
@@ -116,6 +103,7 @@ Returns the parameters of the theme set for this object.
 
 <br>
 
+[[src](https://github.com/PzKpfwIVB/Utilities/blob/b41f7d710e8aae38022e1f5a0c1d9bfd3166ca0c/src/utils_qt_mk/progress_dialog.py#L195)]
 ```python
 @theme.setter
 def theme(self, new_theme: ThemeParameters) -> None
@@ -124,6 +112,7 @@ Sets a new set of parameters defining a theme to this object.
 
 <br>
 
+[[src](https://github.com/PzKpfwIVB/Utilities/blob/b41f7d710e8aae38022e1f5a0c1d9bfd3166ca0c/src/utils_qt_mk/progress_dialog.py#L200)]
 ```python
 def _create_worker_thread(self) -> None
 ```
@@ -131,6 +120,7 @@ Creates a new thread and moves the worker there.
 
 <br>
 
+[[src](https://github.com/PzKpfwIVB/Utilities/blob/b41f7d710e8aae38022e1f5a0c1d9bfd3166ca0c/src/utils_qt_mk/progress_dialog.py#L208)]
 ```python
 def _quit_thread(self) -> None
 ```
@@ -138,6 +128,7 @@ Closes the thread after the worker has finished.
 
 <br>
 
+[[src](https://github.com/PzKpfwIVB/Utilities/blob/b41f7d710e8aae38022e1f5a0c1d9bfd3166ca0c/src/utils_qt_mk/progress_dialog.py#L215)]
 ```python
 def _cancel_process(self) -> None
 ```
@@ -145,12 +136,13 @@ Asks for confirmation to cancel the process.
 
 <br>
 
-## class `ProgressDialog(_ProgressMixin, QDialog)`
+## class `ProgressDialog(_ProgressMixin, QDialog)` [[src](https://github.com/PzKpfwIVB/Utilities/blob/b41f7d710e8aae38022e1f5a0c1d9bfd3166ca0c/src/utils_qt_mk/progress_dialog.py#L228)]
 
 A dialog reporting on the progress of a process running on a separate thread.
 
 <br>
 
+[[src](https://github.com/PzKpfwIVB/Utilities/blob/b41f7d710e8aae38022e1f5a0c1d9bfd3166ca0c/src/utils_qt_mk/progress_dialog.py#L234)]
 ```python
 def __init__(self, worker: QObject, title="Progress report", widget_theme=None) -> None
 ```
@@ -163,12 +155,13 @@ Initializer for the class.
 
 <br>
 
-## class `ProgressDW(_ProgressMixin, QDockWidget)`
+## class `ProgressDW(_ProgressMixin, QDockWidget)` [[src](https://github.com/PzKpfwIVB/Utilities/blob/b41f7d710e8aae38022e1f5a0c1d9bfd3166ca0c/src/utils_qt_mk/progress_dialog.py#L248)]
 
 A dock widget reporting on the progress of a process running on a separate thread.
 
 <br>
 
+[[src](https://github.com/PzKpfwIVB/Utilities/blob/b41f7d710e8aae38022e1f5a0c1d9bfd3166ca0c/src/utils_qt_mk/progress_dialog.py#L254)]
 ```python
 def __init__(self, worker: QObject, title="Progress report", widget_theme=None) -> None
 ```
